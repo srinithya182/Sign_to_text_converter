@@ -53,7 +53,15 @@ def load_model_with_custom_objects(filepath):
         else:
             raise e
 
-model = tf.keras.models.load_model('/Users/nithyareddy/sign-language-recognition/models/isl_rnn_model.keras')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+MODEL_PATH = os.path.join(
+    BASE_DIR,
+    "models",
+    "isl_rnn_model.keras"
+)
+
+model = tf.keras.models.load_model(MODEL_PATH)
 
 # Class labels (ensure these match your model's classes)
 class_labels = [
